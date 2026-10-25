@@ -1,5 +1,7 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
 export async function request(path, { method = "GET", body } = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(`${API_BASE}${path}`, {
     method,
     credentials: "include",
     headers: body ? { "content-type": "application/json" } : undefined,
